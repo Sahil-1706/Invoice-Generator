@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Generator</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Simple invoicing</p>
+        <h1>Invoice Generator</h1>
+      </div>
+      <div class="session">
+        <span id="userLabel">Guest mode</span>
+        <button id="logoutBtn" class="ghost hidden" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="auth-panel" id="authPanel">
+        <div>
+          <h2>Sign in to save PDFs</h2>
+          <p>Your invoices are generated on the server and stored in MongoDB under your account.</p>
+        </div>
+        <form id="authForm" class="auth-form">
+          <div class="mode-switch">
+            <button class="active" id="loginMode" type="button">Login</button>
+            <button id="registerMode" type="button">Register</button>
+          </div>
+          <input id="authName" class="register-only hidden" type="text" placeholder="Name" autocomplete="name" />
+          <input id="authEmail" type="email" placeholder="Email" autocomplete="email" required />
+          <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password" required />
+          <button type="submit" id="authSubmit">Login</button>
+          <p id="authMessage" class="message"></p>
+        </form>
+      </section>
+
+      <section class="workspace">
+        <form id="invoiceForm" class="panel invoice-form">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Create</p>
+              <h2>Invoice details</h2>
+            </div>
+            <button type="submit">Generate & Save PDF</button>
+          </div>
+
+          <div class="grid two">
+            <label>
+              Invoice number
+              <input name="invoiceNumber" required />
+            </label>
+            <label>
+              Currency
+              <select name="currency">
+                <option>USD</option>
+                <option>INR</option>
+                <option>EUR</option>
+                <option>GBP</option>
+              </select>
+            </label>
+            <label>
+              Issue date
+              <input name="issueDate" type="date" required />
+            </label>
+            <label>
+              Due date
+              <input name="dueDate" type="date" />
+            </label>
+          </div>
+
+          <div class="grid two">
+            <fieldset>
+              <legend>From</legend>
+              <input name="senderName" placeholder="Business name" />
+              <input name="senderEmail" type="email" placeholder="Email" />
+              <textarea name="senderAddress" placeholder="Address"></textarea>
+            </fieldset>
+            <fieldset>
+              <legend>Bill to</legend>
+              <input name="clientName" placeholder="Client name" required />
+              <input name="clientEmail" type="email" placeholder="Email" />
+              <textarea name="clientAddress" placeholder="Address"></textarea>
+            </fieldset>
+          </div>
+
+          <div class="items-head">
+            <h3>Items</h3>
+            <button id="addItemBtn" class="ghost" type="button">Add item</button>
+          </div>
+          <div id="items"></div>
+
+          <div class="grid two totals-inputs">
+            <label>
+              Tax rate %
+              <input name="taxRate" type="number" min="0" step="0.01" value="0" />
+            </label>
+            <label>
+              Discount
+              <input name="discount" type="number" min="0" step="0.01" value="0" />
+            </label>
+          </div>
+
+          <label>
+            Notes
+            <textarea name="notes" placeholder="Payment terms, thank you note, or bank details"></textarea>
+          </label>
+
+          <p id="formMessage" class="message"></p>
+        </form>
+
+        <aside class="panel preview-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Preview</p>
+              <h2>Live totals</h2>
+            </div>
+          </div>
+          <div class="invoice-preview">
+            <div class="preview-title">
+              <strong id="previewNumber">INV-001</strong>
+              <span id="previewDate"></span>
+            </div>
+            <div id="previewClient" class="muted">Client name</div>
+            <div id="previewItems" class="preview-items"></div>
+            <div class="summary">
+              <div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+              <div><span>Tax</span><strong id="tax">$0.00</strong></div>
+              <div><span>Discount</span><strong id="discount">$0.00</strong></div>
+              <div class="grand"><span>Total</span><strong id="total">$0.00</strong></div>
+            </div>
+          </div>
+
+          <div class="saved">
+            <div class="saved-heading">
+              <h3>Saved PDFs</h3>
+              <button id="refreshSavedBtn" class="ghost" type="button">Refresh</button>
+            </div>
+            <div id="savedList" class="saved-list">
+              <p class="muted">Login to see saved invoices.</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
